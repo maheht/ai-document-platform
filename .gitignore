@@ -1,0 +1,20 @@
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Uploaded files
+uploads/
