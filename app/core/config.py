@@ -23,5 +23,11 @@ class Settings:
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    # Redis connection URL
+    REDIS_URL: str = os.getenv(
+        "REDIS_URL",
+        "redis://localhost:6379/0"
+    )
+
 
 settings = Settings()

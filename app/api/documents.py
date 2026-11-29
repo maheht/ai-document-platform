@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 from uuid import uuid4
 import mimetypes
+import json
 
 from fastapi import (
     APIRouter,
@@ -16,12 +17,14 @@ from fastapi import (
 )
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
+from redis.exceptions import RedisError
 
 from app.database.session import get_db
 from app.models.document import Document
 from app.models.user import User
 from app.schemas.document import DocumentCreate, DocumentResponse
 from app.core.dependencies import get_current_user
+from app.core.redis import redis_client
 
 
 router = APIRouter(
@@ -35,6 +38,10 @@ UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
+# Redis cache expiration: 5 minutes
+CACHE_TTL = 300
+
+
 ALLOWED_FILES = {
     ".pdf": ("application/pdf",),
     ".jpg": ("image/jpeg",),
@@ -42,6 +49,27 @@ ALLOWED_FILES = {
     ".png": ("image/png",),
     ".webp": ("image/webp",)
 }
+
+
+# Invalidate cached document lists for one user
+async def clear_user_document_cache(user_id: int):
+
+    cache_pattern = f"documents:list:user:{user_id}:*"
+
+    try:
+        keys = [
+            key
+            async for key in redis_client.scan_iter(
+                match=cache_pattern
+            )
+        ]
+
+        if keys:
+            await redis_client.delete(*keys)
+
+    except RedisError:
+        # Database changes should not fail because of cache errors
+        pass
 
 
 # Validate file signature
@@ -72,7 +100,7 @@ def validate_file(content: bytes, extension: str) -> bool:
     response_model=DocumentResponse,
     status_code=status.HTTP_201_CREATED
 )
-def create_document(
+async def create_document(
     document_data: DocumentCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -90,6 +118,8 @@ def create_document(
     db.commit()
     db.refresh(new_document)
 
+    await clear_user_document_cache(current_user.id)
+
     return new_document
 
 
@@ -98,7 +128,7 @@ def create_document(
     "/",
     response_model=list[DocumentResponse]
 )
-def get_documents(
+async def get_documents(
     search: str | None = Query(default=None),
     document_type: str | None = Query(default=None),
     sort_by: str = Query(
@@ -111,7 +141,42 @@ def get_documents(
     current_user: User = Depends(get_current_user)
 ):
 
-    # Get only current user's documents
+    # Create a separate cache key for each user and query
+    cache_key = (
+        f"documents:list:user:{current_user.id}:"
+        f"search:{search or ''}:"
+        f"type:{document_type or ''}:"
+        f"sort:{sort_by}:"
+        f"page:{page}:"
+        f"limit:{limit}"
+    )
+
+    # Try to get documents from Redis
+    try:
+        cached_data = await redis_client.get(cache_key)
+
+        if cached_data is not None:
+            try:
+                cached_documents = json.loads(cached_data)
+
+                print("Documents loaded from Redis cache")
+
+                return [
+                    DocumentResponse.model_validate(item)
+                    for item in cached_documents
+                ]
+
+            except (json.JSONDecodeError, ValueError, TypeError):
+                # Ignore invalid cached data
+                await redis_client.delete(cache_key)
+
+    except RedisError:
+        # If Redis is unavailable, continue using PostgreSQL
+        pass
+
+    # Cache miss: Get documents from PostgreSQL
+    print("Documents loaded from PostgreSQL")
+
     query = db.query(Document).filter(
         Document.owner_id == current_user.id
     )
@@ -161,6 +226,29 @@ def get_documents(
     ).limit(
         limit
     ).all()
+
+    # Convert SQLAlchemy objects to JSON-compatible data
+    serialized_documents = [
+        DocumentResponse.model_validate(document).model_dump(
+            mode="json"
+        )
+        for document in documents
+    ]
+
+    # Save documents in Redis for 5 minutes
+    try:
+        await redis_client.set(
+            cache_key,
+            json.dumps(
+                serialized_documents,
+                ensure_ascii=False
+            ),
+            ex=CACHE_TTL
+        )
+
+    except RedisError:
+        # Return database results even if caching fails
+        pass
 
     return documents
 
@@ -265,6 +353,8 @@ async def upload_document(
         db.commit()
         db.refresh(new_document)
 
+        await clear_user_document_cache(current_user.id)
+
         return new_document
 
     except Exception:
@@ -336,7 +426,7 @@ def download_document(
     "/{document_id}",
     response_model=DocumentResponse
 )
-def update_document(
+async def update_document(
     document_id: int,
     document_data: DocumentCreate,
     db: Session = Depends(get_db),
@@ -362,12 +452,14 @@ def update_document(
     db.commit()
     db.refresh(document)
 
+    await clear_user_document_cache(current_user.id)
+
     return document
 
 
 # DELETE: Delete document and its physical file
 @router.delete("/{document_id}")
-def delete_document(
+async def delete_document(
     document_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -403,6 +495,8 @@ def delete_document(
     # Delete database record
     db.delete(document)
     db.commit()
+
+    await clear_user_document_cache(current_user.id)
 
     # Delete physical file after successful database deletion
     if file_path is not None and file_path.is_file():
