@@ -25,6 +25,7 @@ from app.models.user import User
 from app.schemas.document import DocumentCreate, DocumentResponse
 from app.core.dependencies import get_current_user
 from app.core.redis import redis_client
+from app.services.tasks import process_document
 
 
 router = APIRouter(
@@ -335,9 +336,19 @@ async def upload_document(
     file_path = UPLOAD_DIR / stored_filename
     relative_file_path = f"uploads/{stored_filename}"
 
+    # PDFs need background processing.
+    # Images do not need text extraction.
+    processing_status = (
+        "pending"
+        if extension == ".pdf"
+        else "not_applicable"
+    )
+
     try:
+        # Save the uploaded file
         file_path.write_bytes(content)
 
+        # Create the database record
         new_document = Document(
             title=title,
             document_type=document_type,
@@ -346,16 +357,16 @@ async def upload_document(
             status="uploaded",
             owner_id=current_user.id,
             file_path=relative_file_path,
-            original_filename=original_filename
+            original_filename=original_filename,
+            processing_status=processing_status
         )
 
         db.add(new_document)
+
+        # Commit before sending the task to Celery.
+        # The worker must be able to find this document.
         db.commit()
         db.refresh(new_document)
-
-        await clear_user_document_cache(current_user.id)
-
-        return new_document
 
     except Exception:
         db.rollback()
@@ -367,6 +378,27 @@ async def upload_document(
 
     finally:
         await file.close()
+
+    # Send PDF processing task to Celery
+    if extension == ".pdf":
+        try:
+            process_document.delay(new_document.id)
+
+        except Exception:
+            # Keep the uploaded file and database record.
+            # Only mark background processing as failed.
+            new_document.processing_status = "failed"
+            new_document.processing_error = (
+                "Failed to queue document processing."
+            )
+
+            db.commit()
+            db.refresh(new_document)
+
+    # Invalidate this user's cached document lists
+    await clear_user_document_cache(current_user.id)
+
+    return new_document
 
 
 # DOWNLOAD: Download a document owned by current user

@@ -1,8 +1,28 @@
 
+import pytest
+
 from app.api import documents as documents_api
 
 
 PDF_CONTENT = b"%PDF-1.4\nTest PDF content\n%%EOF"
+
+
+@pytest.fixture(autouse=True)
+def mock_process_document(monkeypatch):
+    """
+    Prevent real Celery tasks from being sent to Redis during tests.
+    Keep track of document IDs sent for processing.
+    """
+
+    calls = []
+
+    monkeypatch.setattr(
+        documents_api.process_document,
+        "delay",
+        lambda document_id: calls.append(document_id),
+    )
+
+    return calls
 
 
 def upload_pdf(
@@ -30,7 +50,13 @@ def upload_pdf(
     )
 
 
-def test_upload_valid_pdf(client, auth_headers, tmp_path, monkeypatch):
+def test_upload_valid_pdf(
+    client,
+    auth_headers,
+    tmp_path,
+    monkeypatch,
+    mock_process_document,
+):
     upload_dir = tmp_path / "uploads"
 
     monkeypatch.setattr(
@@ -52,6 +78,9 @@ def test_upload_valid_pdf(client, auth_headers, tmp_path, monkeypatch):
 
     assert saved_file.exists()
     assert saved_file.read_bytes() == PDF_CONTENT
+
+    # Verify that the PDF was sent to Celery
+    assert mock_process_document == [data["id"]]
 
 
 def test_upload_rejects_invalid_extension(

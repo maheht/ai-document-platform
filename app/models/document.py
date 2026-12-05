@@ -35,3 +35,26 @@ class Document(Base):
         String(255),
         nullable=True
     )
+
+    # Background processing information
+    processing_status = Column(
+        String(50),
+        default="pending",
+        nullable=False
+    )
+
+    extracted_text = Column(
+        Text,
+        nullable=True
+    )
+
+    processing_error = Column(
+        Text,
+        nullable=True
+    )
+
+    # AI-generated summary
+    ai_summary = Column(
+        Text,
+        nullable=True
+    )

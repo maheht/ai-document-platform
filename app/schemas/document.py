@@ -18,3 +18,11 @@ class DocumentResponse(DocumentCreate):
     status: str = "uploaded"
     file_path: str | None = None
     original_filename: str | None = None
+
+    # Background processing information
+    processing_status: str = "pending"
+    extracted_text: str | None = None
+    processing_error: str | None = None
+
+    # AI-generated summary
+    ai_summary: str | None = None

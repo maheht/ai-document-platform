@@ -29,5 +29,11 @@ class Settings:
         "redis://localhost:6379/0"
     )
 
+    # Groq AI API key
+    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
+
+    # Groq AI model
+    GROQ_MODEL: str = "openai/gpt-oss-20b"
+
 
 settings = Settings()
