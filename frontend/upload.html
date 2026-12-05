@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document | AI Document Platform</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">AI</div>
+            <span>Document Platform</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="documents.html" class="nav-link">
+                <span>▤</span> Documents
+            </a>
+            <a href="upload.html" class="nav-link active">
+                <span>＋</span> Upload Document
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="nav-link logout-link">
+                <span>↪</span> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Upload Document</h1>
+                <p>Add a new document to your platform</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <span>User</span>
+            </div>
+        </header>
+
+        <section class="upload-page">
+
+            <div class="upload-heading">
+                <h2>Upload a New Document</h2>
+                <p>Fill in the information and select your file.</p>
+            </div>
+
+            <form id="uploadForm" class="upload-card">
+
+                <div class="form-group">
+                    <label for="title">Document Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter document title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Write a short description..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentDate">Document Date</label>
+                    <input type="date" id="documentDate">
+                </div>
+
+                <div class="form-group">
+                    <label>Select Document</label>
+
+                    <label for="fileInput" class="file-drop-area">
+                        <div class="upload-icon">↑</div>
+                        <h3>Click to select a file</h3>
+                        <p>PDF, JPG, JPEG, PNG or WEBP</p>
+                        <span id="fileName">No file selected</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        required
+                        hidden
+                    >
+                </div>
+
+                <div id="uploadMessage" class="upload-message"></div>
+
+                <div class="upload-actions">
+                    <a href="documents.html" class="cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="primary-button">
+                        Upload Document
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/upload.js"></script>
+
+</body>
+</html>

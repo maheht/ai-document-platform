@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Details | AI Document Platform</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/document-detail.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">AI</div>
+            <span>Document Platform</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="documents.html" class="nav-link active">
+                <span>▤</span> Documents
+            </a>
+            <a href="upload.html" class="nav-link">
+                <span>＋</span> Upload Document
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="nav-link logout-link">
+                <span>↪</span> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Document Details</h1>
+                <p>View and manage your document</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <span>User</span>
+            </div>
+        </header>
+
+        <section class="detail-page">
+
+            <a href="documents.html" class="back-link">
+                ← Back to Documents
+            </a>
+
+            <div class="detail-card">
+
+                <div class="detail-header">
+                    <div class="document-icon">PDF</div>
+
+                    <div class="document-heading">
+                        <h2>Project Report.pdf</h2>
+                        <p>Uploaded document information</p>
+                    </div>
+
+                    <span class="status-badge">Uploaded</span>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <h3>Document Information</h3>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <span>Document Title</span>
+                        <strong>Project Report</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>File Type</span>
+                        <strong>PDF</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Upload Date</span>
+                        <strong>December 5, 2026</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Document Status</span>
+                        <strong>Uploaded</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Original Filename</span>
+                        <strong>Project Report.pdf</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Document ID</span>
+                        <strong>#1</strong>
+                    </div>
+
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <h3>Description</h3>
+
+                <p class="document-description">
+                    This is a sample document description.
+                    Document details will be loaded from the API later.
+                </p>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-actions">
+
+                    <a href="#" class="download-button">
+                        ↓ Download Document
+                    </a>
+
+                    <button
+                        type="button"
+                        class="delete-button"
+                        onclick="alert('Delete functionality will be connected to the API later.')"
+                    >
+                        Delete Document
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

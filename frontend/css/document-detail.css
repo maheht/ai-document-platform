@@ -1,0 +1,171 @@
+
+.detail-page {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #4f46e5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #4338ca;
+}
+
+.detail-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.document-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.document-heading {
+    flex: 1;
+}
+
+.document-heading h2 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.document-heading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.status-badge {
+    padding: 7px 13px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 28px 0;
+}
+
+.detail-card h3 {
+    color: #1e293b;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-item span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.detail-item strong {
+    color: #334155;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.document-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.download-button,
+.delete-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.download-button {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.download-button:hover {
+    background: #4338ca;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+@media (max-width: 600px) {
+    .detail-card {
+        padding: 20px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-header {
+        align-items: flex-start;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .download-button,
+    .delete-button {
+        text-align: center;
+    }
+}

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Document Platform</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">AI</div>
+                <span>Document Platform</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="documents.html" class="nav-link">
+                    <span>▤</span> Documents
+                </a>
+                <a href="upload.html" class="nav-link">
+                    <span>＋</span> Upload Document
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link logout-link">
+                    <span>↪</span> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your document workspace</p>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <span>User</span>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome Back!</h2>
+                    <p>Here is an overview of your documents.</p>
+                </div>
+                <a href="upload.html" class="primary-button">
+                    + Upload Document
+                </a>
+            </section>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▤</div>
+                    <p>Total Documents</p>
+                    <h3>--</h3>
+                    <span>All your documents</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Processed</p>
+                    <h3>--</h3>
+                    <span>Successfully processed</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Processing</p>
+                    <h3>--</h3>
+                    <span>Currently processing</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">AI</div>
+                    <p>AI Summaries</p>
+                    <h3>--</h3>
+                    <span>Generated summaries</span>
+                </article>
+
+            </section>
+
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Documents</h2>
+                        <p>Your latest uploaded documents</p>
+                    </div>
+                    <a href="documents.html">View All</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    No documents to display yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
+

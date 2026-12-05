@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your AI Document Platform account">
+    <title>Register | AI Document Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <section class="login-card">
+
+            <div class="brand">
+                <div class="brand-icon">AI</div>
+                <h1>Document Platform</h1>
+                <p>Smart Document Management System</p>
+            </div>
+
+            <div class="login-header">
+                <h2>Create Account</h2>
+                <p>Sign up to manage your documents</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Repeat your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="registerButton">
+                    Create Account
+                </button>
+
+                <p id="errorMessage" class="error-message"></p>
+
+            </form>
+
+            <div class="login-footer">
+                <p>
+                    Already have an account?
+                    <a href="index.html">Sign In</a>
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

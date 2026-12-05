@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | AI Document Platform</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">AI</div>
+            <span>Document Platform</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="documents.html" class="nav-link active">
+                <span>▤</span> Documents
+            </a>
+            <a href="upload.html" class="nav-link">
+                <span>＋</span> Upload Document
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="nav-link logout-link">
+                <span>↪</span> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Documents</h1>
+                <p>Manage and organize your documents</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <span>User</span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Your Documents</h2>
+                <p>All your uploaded files in one place.</p>
+            </div>
+
+            <a href="upload.html" class="primary-button">
+                + Upload Document
+            </a>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Documents</h2>
+                    <p>Search, filter and manage your files</p>
+                </div>
+            </div>
+
+            <div class="document-toolbar">
+
+                <input
+                    type="search"
+                    id="documentSearch"
+                    placeholder="Search documents..."
+                >
+
+                <select id="documentType">
+                    <option value="">All Types</option>
+                    <option value="pdf">PDF</option>
+                    <option value="jpg">JPG</option>
+                    <option value="jpeg">JPEG</option>
+                    <option value="png">PNG</option>
+                    <option value="webp">WEBP</option>
+                </select>
+
+                <select id="documentSort">
+                    <option value="date_desc">Newest First</option>
+                    <option value="date_asc">Oldest First</option>
+                    <option value="title_asc">Title A-Z</option>
+                    <option value="title_desc">Title Z-A</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Type</th>
+                            <th>Upload Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No documents to display yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

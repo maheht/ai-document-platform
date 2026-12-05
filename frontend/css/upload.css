@@ -1,0 +1,175 @@
+
+.upload-page {
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.upload-heading {
+    margin-bottom: 25px;
+}
+
+.upload-heading h2 {
+    font-size: 24px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.upload-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.upload-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input:not([type="file"]),
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    color: #334155;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.file-drop-area {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 38px 20px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: 0.2s ease;
+    text-align: center;
+}
+
+.file-drop-area:hover {
+    border-color: #4f46e5;
+    background: #f5f3ff;
+}
+
+.upload-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ede9fe;
+    color: #4f46e5;
+    border-radius: 50%;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.file-drop-area h3 {
+    color: #334155;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.file-drop-area p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#fileName {
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.upload-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-button {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.primary-button:hover {
+    background: #4338ca;
+}
+
+.cancel-button {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.cancel-button:hover {
+    background: #e2e8f0;
+}
+
+.upload-message {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .upload-card {
+        padding: 20px;
+    }
+
+    .upload-actions {
+        flex-direction: column-reverse;
+    }
+
+    .upload-actions a,
+    .upload-actions button {
+        width: 100%;
+    }
+}
