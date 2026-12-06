@@ -7,6 +7,7 @@
     <title>Dashboard | AI Document Platform</title>
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
 <body>
 
     <div class="dashboard-layout">
@@ -64,28 +65,28 @@
                 <article class="stat-card">
                     <div class="stat-icon purple">▤</div>
                     <p>Total Documents</p>
-                    <h3>--</h3>
+                    <h3 id="totalDocuments">--</h3>
                     <span>All your documents</span>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon green">✓</div>
                     <p>Processed</p>
-                    <h3>--</h3>
+                    <h3 id="processedDocuments">--</h3>
                     <span>Successfully processed</span>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon orange">◷</div>
                     <p>Processing</p>
-                    <h3>--</h3>
+                    <h3 id="processingDocuments">--</h3>
                     <span>Currently processing</span>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon blue">AI</div>
                     <p>AI Summaries</p>
-                    <h3>--</h3>
+                    <h3 id="aiSummaries">--</h3>
                     <span>Generated summaries</span>
                 </article>
 
@@ -110,20 +111,19 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="4" class="empty-state">
-                                    No documents to display yet.
-                                </td>
-                            </tr>
-                        </tbody>
+                    <tbody id="recentDocuments">
+    <tr>
+        <td colspan="4" class="empty-state">
+            Loading documents...
+        </td>
+    </tr>
+</tbody>
                     </table>
                 </div>
             </section>
 
         </main>
     </div>
-
+<script src="js/dashboard.js"></script>
 </body>
 </html>
-

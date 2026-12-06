@@ -57,17 +57,21 @@
                 ← Back to Documents
             </a>
 
+            <div id="detailMessage" class="message"></div>
+
             <div class="detail-card">
 
                 <div class="detail-header">
-                    <div class="document-icon">PDF</div>
+                    <div class="document-icon" id="fileIcon">FILE</div>
 
                     <div class="document-heading">
-                        <h2>Project Report.pdf</h2>
+                        <h2 id="documentHeading">Loading...</h2>
                         <p>Uploaded document information</p>
                     </div>
 
-                    <span class="status-badge">Uploaded</span>
+                    <span class="status-badge" id="documentStatus">
+                        Loading
+                    </span>
                 </div>
 
                 <div class="detail-divider"></div>
@@ -78,32 +82,32 @@
 
                     <div class="detail-item">
                         <span>Document Title</span>
-                        <strong>Project Report</strong>
+                        <strong id="documentTitle">Loading...</strong>
                     </div>
 
                     <div class="detail-item">
                         <span>File Type</span>
-                        <strong>PDF</strong>
+                        <strong id="documentType">Loading...</strong>
                     </div>
 
                     <div class="detail-item">
                         <span>Upload Date</span>
-                        <strong>December 5, 2026</strong>
+                        <strong id="documentDate">Loading...</strong>
                     </div>
 
                     <div class="detail-item">
-                        <span>Document Status</span>
-                        <strong>Uploaded</strong>
+                        <span>Processing Status</span>
+                        <strong id="processingStatus">Loading...</strong>
                     </div>
 
                     <div class="detail-item">
                         <span>Original Filename</span>
-                        <strong>Project Report.pdf</strong>
+                        <strong id="originalFilename">Loading...</strong>
                     </div>
 
                     <div class="detail-item">
                         <span>Document ID</span>
-                        <strong>#1</strong>
+                        <strong id="documentId">Loading...</strong>
                     </div>
 
                 </div>
@@ -112,35 +116,107 @@
 
                 <h3>Description</h3>
 
-                <p class="document-description">
-                    This is a sample document description.
-                    Document details will be loaded from the API later.
+                <p class="document-description" id="documentDescription">
+                    Loading description...
                 </p>
 
                 <div class="detail-divider"></div>
 
-                <div class="detail-actions">
+                <h3>AI Summary</h3>
 
-                    <a href="#" class="download-button">
-                        ↓ Download Document
-                    </a>
+                <p class="document-description" id="aiSummary">
+                    No AI summary available.
+                </p>
 
-                    <button
-                        type="button"
-                        class="delete-button"
-                        onclick="alert('Delete functionality will be connected to the API later.')"
-                    >
-                        Delete Document
-                    </button>
+                <div class="detail-divider"></div>
 
-                </div>
+
+<div id="editFormContainer" hidden>
+
+    <div class="detail-divider"></div>
+
+    <h3>Edit Document</h3>
+
+    <form id="editDocumentForm">
+
+        <div class="form-group">
+            <label for="editTitle">Document Title</label>
+            <input type="text" id="editTitle" required maxlength="255">
+        </div>
+
+        <div class="form-group">
+            <label for="editDocumentType">Document Type</label>
+            <select id="editDocumentType" required>
+                <option value="report">Report</option>
+                <option value="invoice">Invoice</option>
+                <option value="contract">Contract</option>
+                <option value="letter">Letter</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="editDocumentDate">Document Date</label>
+            <input type="date" id="editDocumentDate">
+        </div>
+
+        <div class="form-group">
+            <label for="editDescription">Description</label>
+            <textarea id="editDescription" rows="4"></textarea>
+        </div>
+
+        <div class="detail-actions">
+            <button type="submit" id="saveChangesButton">
+                Save Changes
+            </button>
+
+            <button type="button" id="cancelEditButton">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<div class="detail-actions">
+
+    <button
+        type="button"
+        id="editButton"
+        class="download-button"
+    >
+        Edit Document
+    </button>
+
+    <button
+        type="button"
+        id="downloadButton"
+        class="download-button"
+    >
+        ↓ Download Document
+    </button>
+
+    <button
+        type="button"
+        id="deleteButton"
+        class="delete-button"
+    >
+        Delete Document
+    </button>
+
+</div>
+
 
             </div>
 
         </section>
 
     </main>
+
 </div>
+
+<script src="js/document-detail.js"></script>
 
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 .detail-page {
     max-width: 1000px;
     margin: 30px auto;
@@ -110,6 +109,8 @@
     line-height: 1.8;
 }
 
+/* Action Buttons */
+
 .detail-actions {
     display: flex;
     align-items: center;
@@ -126,6 +127,7 @@
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .download-button {
@@ -146,6 +148,120 @@
     background: #fecaca;
 }
 
+/* Edit Form */
+
+#editFormContainer {
+    margin-top: 28px;
+    padding: 28px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+#editFormContainer[hidden] {
+    display: none;
+}
+
+#editFormContainer h3 {
+    margin-bottom: 25px;
+    font-size: 19px;
+}
+
+#editDocumentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#editDocumentForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#editDocumentForm label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#editDocumentForm input,
+#editDocumentForm select,
+#editDocumentForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#editDocumentForm input,
+#editDocumentForm select {
+    min-height: 44px;
+}
+
+#editDocumentForm textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+#editDocumentForm input:focus,
+#editDocumentForm select:focus,
+#editDocumentForm textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+#editDocumentForm .detail-actions {
+    margin-top: 8px;
+}
+
+/* Save Button */
+
+#saveChangesButton,
+#cancelEditButton {
+    min-height: 44px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#saveChangesButton {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+#saveChangesButton:hover {
+    background: #4338ca;
+}
+
+#cancelEditButton {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#cancelEditButton:hover {
+    background: #cbd5e1;
+}
+
+#saveChangesButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+
 @media (max-width: 600px) {
     .detail-card {
         padding: 20px;
@@ -165,7 +281,18 @@
     }
 
     .download-button,
-    .delete-button {
+    .delete-button,
+    #saveChangesButton,
+    #cancelEditButton {
+        width: 100%;
         text-align: center;
+    }
+
+    #editFormContainer {
+        padding: 18px;
+    }
+
+    #editDocumentForm .detail-actions {
+        flex-direction: column;
     }
 }

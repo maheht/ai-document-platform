@@ -65,15 +65,31 @@
                     <input
                         type="text"
                         id="title"
+                        name="title"
                         placeholder="Enter document title"
+                        minlength="3"
+                        maxlength="200"
                         required
                     >
+                </div>
+
+                <div class="form-group">
+                    <label for="documentType">Document Type</label>
+                    <select id="documentType" name="document_type" required>
+                        <option value="">Select document type</option>
+                        <option value="report">Report</option>
+                        <option value="invoice">Invoice</option>
+                        <option value="contract">Contract</option>
+                        <option value="letter">Letter</option>
+                        <option value="other">Other</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
                     <label for="description">Description</label>
                     <textarea
                         id="description"
+                        name="description"
                         placeholder="Write a short description..."
                         rows="4"
                     ></textarea>
@@ -81,7 +97,12 @@
 
                 <div class="form-group">
                     <label for="documentDate">Document Date</label>
-                    <input type="date" id="documentDate">
+                    <input
+                        type="date"
+                        id="documentDate"
+                        name="document_date"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
@@ -90,20 +111,26 @@
                     <label for="fileInput" class="file-drop-area">
                         <div class="upload-icon">↑</div>
                         <h3>Click to select a file</h3>
-                        <p>PDF, JPG, JPEG, PNG or WEBP</p>
+                        <p>PDF, JPG, JPEG, PNG or WEBP (Maximum 10 MB)</p>
                         <span id="fileName">No file selected</span>
                     </label>
 
                     <input
                         type="file"
                         id="fileInput"
+                        name="file"
                         accept=".pdf,.jpg,.jpeg,.png,.webp"
                         required
                         hidden
                     >
                 </div>
 
-                <div id="uploadMessage" class="upload-message"></div>
+                <div
+                    id="uploadMessage"
+                    class="upload-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
 
                 <div class="upload-actions">
                     <a href="documents.html" class="cancel-button">

@@ -16,6 +16,7 @@ from fastapi import (
     status
 )
 from fastapi.responses import FileResponse
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from redis.exceptions import RedisError
 
@@ -253,6 +254,45 @@ async def get_documents(
 
     return documents
 
+
+
+# READ: Get document statistics for current user
+@router.get("/stats")
+def get_document_stats(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    # Get all documents belonging to the current user
+    user_documents = db.query(Document).filter(
+        Document.owner_id == current_user.id
+    )
+
+    # Count all documents
+    total_documents = user_documents.count()
+
+    # Count successfully processed documents
+    processed_documents = user_documents.filter(
+        Document.processing_status == "completed"
+    ).count()
+
+    # Count pending and currently processing documents
+    processing_documents = user_documents.filter(
+        Document.processing_status.in_(["pending", "processing"])
+    ).count()
+
+    # Count documents that have an AI summary
+    ai_summaries = user_documents.filter(
+        Document.ai_summary.isnot(None),
+        Document.ai_summary != ""
+    ).count()
+
+    # Return statistics as JSON
+    return {
+        "total_documents": total_documents,
+        "processed_documents": processed_documents,
+        "processing_documents": processing_documents,
+        "ai_summaries": ai_summaries
+    }
 
 # READ: Get one document belonging to current user
 @router.get(

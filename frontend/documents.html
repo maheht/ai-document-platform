@@ -5,13 +5,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documents | AI Document Platform</title>
+
     <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .documents-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .documents-toolbar input,
+        .documents-toolbar select {
+            padding: 11px 14px;
+            border: 1px solid #dbe1ea;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .documents-toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .documents-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .documents-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .documents-table th,
+        .documents-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .documents-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .documents-table td {
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .action-link,
+        .action-button {
+            display: inline-block;
+            margin-right: 8px;
+            padding: 7px 11px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .action-link {
+            color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .action-button {
+            color: #334155;
+            background: #f1f5f9;
+        }
+
+        .message {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .message.error {
+            color: #dc2626;
+        }
+
+        .message.success {
+            color: #16a34a;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="dashboard-layout">
 
     <aside class="sidebar">
+
         <div class="sidebar-brand">
             <div class="brand-icon">AI</div>
             <span>Document Platform</span>
@@ -21,9 +114,11 @@
             <a href="dashboard.html" class="nav-link">
                 <span>▦</span> Dashboard
             </a>
+
             <a href="documents.html" class="nav-link active">
                 <span>▤</span> Documents
             </a>
+
             <a href="upload.html" class="nav-link">
                 <span>＋</span> Upload Document
             </a>
@@ -34,43 +129,21 @@
                 <span>↪</span> Sign Out
             </a>
         </div>
+
     </aside>
 
     <main class="main-content">
 
-        <header class="topbar">
+        <header class="page-header">
             <div>
                 <h1>Documents</h1>
-                <p>Manage and organize your documents</p>
-            </div>
-
-            <div class="user-profile">
-                <div class="user-avatar">U</div>
-                <span>User</span>
+                <p>Manage and organize your documents.</p>
             </div>
         </header>
 
-        <section class="welcome-section">
-            <div>
-                <h2>Your Documents</h2>
-                <p>All your uploaded files in one place.</p>
-            </div>
+        <section class="documents-section">
 
-            <a href="upload.html" class="primary-button">
-                + Upload Document
-            </a>
-        </section>
-
-        <section class="content-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>All Documents</h2>
-                    <p>Search, filter and manage your files</p>
-                </div>
-            </div>
-
-            <div class="document-toolbar">
+            <div class="documents-toolbar">
 
                 <input
                     type="search"
@@ -80,11 +153,11 @@
 
                 <select id="documentType">
                     <option value="">All Types</option>
-                    <option value="pdf">PDF</option>
-                    <option value="jpg">JPG</option>
-                    <option value="jpeg">JPEG</option>
-                    <option value="png">PNG</option>
-                    <option value="webp">WEBP</option>
+                    <option value="report">Report</option>
+                    <option value="invoice">Invoice</option>
+                    <option value="contract">Contract</option>
+                    <option value="letter">Letter</option>
+                    <option value="other">Other</option>
                 </select>
 
                 <select id="documentSort">
@@ -96,26 +169,28 @@
 
             </div>
 
-            <div class="table-wrapper">
+            <div id="documentsMessage" class="message"></div>
 
-                <table>
+            <div class="documents-table-wrapper">
+
+                <table class="documents-table">
+
                     <thead>
                         <tr>
-                            <th>Document Name</th>
+                            <th>Title</th>
                             <th>Type</th>
-                            <th>Upload Date</th>
+                            <th>Date</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="documentsTableBody">
                         <tr>
-                            <td colspan="5" class="empty-state">
-                                No documents to display yet.
-                            </td>
+                            <td colspan="5">Loading documents...</td>
                         </tr>
                     </tbody>
+
                 </table>
 
             </div>
@@ -123,7 +198,10 @@
         </section>
 
     </main>
+
 </div>
+
+<script src="js/documents.js"></script>
 
 </body>
 </html>
